@@ -141,7 +141,10 @@ def load_links():
 
 
 # Article-folder PDFs held off the map (e.g., a copy of one already listed).
-EXCLUDE_ARTICLES = set()
+EXCLUDE_ARTICLES = {
+    # same file as "(2025) An invitation from artificial intelligence, Cox.pdf"
+    "(2026) Dear Reader- I Cordially Invite You to Uplevel \u201cBehavior Analysis\u201d as Historically Known. Yours Truly, AI.pdf",
+}
 
 
 def build_articles():
