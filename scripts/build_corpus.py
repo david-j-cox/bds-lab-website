@@ -140,12 +140,8 @@ def load_links():
     return {k: v for k, v in json.loads(path.read_text()).items() if not k.startswith("_")}
 
 
-# Article-folder PDFs held off the map until their entries are settled (a copy
-# of one already listed, or a piece still carried in preprints.json).
-EXCLUDE_ARTICLES = {
-    "(2026) Dear Reader- I Cordially Invite You to Uplevel \u201cBehavior Analysis\u201d as Historically Known. Yours Truly, AI.pdf",
-    "(2027) AI has felled yet another. What should we tell our students, Cox.pdf",
-}
+# Article-folder PDFs held off the map (e.g., a copy of one already listed).
+EXCLUDE_ARTICLES = set()
 
 
 def build_articles():
