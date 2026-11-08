@@ -95,7 +95,7 @@
       "title": "AI has felled yet another. What should we tell our students?",
       "venue": "Operants",
       "link": "https://www.behavioral-data-science.org/documents/Cox-2026-what-should-we-tell-our-students.pdf",
-      "map": "inpress-what-should-we-tell-our-students",
+      "map": "2027-ai-has-felled-yet-another-what-should-we-tell-our-stude",
       "cluster": 1,
       "topic": "Translating Basic Principles to Non-Laboratory Settings",
       "id": "inpress-ai-has-felled-yet-another-what-should-we-tell-our-students",
@@ -149,28 +149,6 @@
       ],
       "forms": [
         "Discussion/Theoretical"
-      ],
-      "primary": 2
-    },
-    {
-      "kind": "article",
-      "status": "inreview",
-      "year": null,
-      "authors": "Cox, D. J.",
-      "title": "What is presented and what is published: Comparing topic distributions across behavior-analytic conferences and journals",
-      "venue": "Under review at Behavioral Interventions",
-      "link": "https://doi.org/10.13140/RG.2.2.27012.28806",
-      "map": "inreview-what-is-presented-what-is-published",
-      "cluster": 5,
-      "topic": "Research Methodologies",
-      "id": "inreview-what-is-presented-and-what-is-published-comparing-topic-distr",
-      "topics": [
-        2,
-        8,
-        9
-      ],
-      "forms": [
-        "Empirical"
       ],
       "primary": 2
     },
@@ -626,6 +604,28 @@
         "Discussion/Theoretical"
       ],
       "primary": 3
+    },
+    {
+      "kind": "article",
+      "year": 2026,
+      "authors": "Cox, D. J.",
+      "title": "What is Presented and What is Published: Comparing Topic Distributions Across Behavior-Analytic Conferences and Journals",
+      "venue": "Behavioral Interventions, e70159",
+      "link": "https://doi.org/10.1002/bin.70159",
+      "status": "published",
+      "map": "inreview-what-is-presented-what-is-published",
+      "cluster": 5,
+      "topic": "Research Methodologies",
+      "id": "2026-what-is-presented-and-what-is-published-comparing-topic-distribut",
+      "topics": [
+        2,
+        8,
+        9
+      ],
+      "forms": [
+        "Empirical"
+      ],
+      "primary": 2
     },
     {
       "kind": "article",

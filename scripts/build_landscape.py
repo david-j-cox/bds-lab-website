@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Build data/landscape.json for the 'Integrating principles' combination matrix.
 
-Field cells come from the behavior-analytic literature corpus in the sibling
-thesis-scaffold repo: 46,988 articles across 22 journals, 1956 to 2026, with
-abstracts for most. Processes are detected by deterministic phrase matching
+Field cells come from the literature corpus in the sibling writers-trellis repo
+(formerly thesis-scaffold): 109,977 articles across 35 journals in behavior
+analysis and neighboring fields, 1956 to 2026, with abstracts for most.
+Retracted and non-scholarly records (e.g., errata, front matter) are skipped. Processes are detected by deterministic phrase matching
 (scripts/process_terms.py) over title + abstract, so the build stays offline,
 reproducible, and free of any embedding or API dependency.
 
@@ -12,9 +13,9 @@ which means adding a publication and re-running build_corpus.py is enough to put
 it on the matrix. A short hand-curated list supplements that for collaborations
 whose PDFs are not in the lab article folder.
 
-Re-run after build_corpus.py. Falls back to the previous catalog source only if
-the thesis-scaffold corpus is missing.
+Re-run after build_corpus.py. Exits if the writers-trellis corpus is missing.
 """
+import ast
 import json
 import sys
 from collections import defaultdict
@@ -25,7 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from process_terms import GROUPS, IDS, LABELS, detect  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-FIELD_CORPUS = ROOT.parent / "thesis-scaffold" / "data" / "corpus.json"
+FIELD_CORPUS = ROOT.parent / "writers-trellis" / "data" / "corpus.json"
 LAB_CORPUS = ROOT / "data" / "corpus.json"
 OUT = ROOT / "data" / "landscape.json"
 
@@ -68,7 +69,7 @@ def build_field():
     articles, refs = [], defaultdict(list)
     for a in corpus["articles"]:
         title = (a.get("title") or "").strip()
-        if not title:
+        if not title or str(a.get("is_retracted")) == "True" or str(a.get("non_scholarly")) == "True":
             continue
         ids = detect(title + " " + (a.get("abstract") or ""))
         if len(ids) < 2:
@@ -76,8 +77,8 @@ def build_field():
         authors = a.get("authors")
         if isinstance(authors, str):          # some rows arrive pre-stringified
             try:
-                authors = json.loads(authors.replace("'", '"'))
-            except (ValueError, TypeError):
+                authors = ast.literal_eval(authors)
+            except (ValueError, SyntaxError):
                 authors = []
         try:
             cited = int(a.get("cited_by") or 0)
@@ -87,7 +88,7 @@ def build_field():
         articles.append({
             "t": title[:TITLE_CAP],
             "a": short_authors(authors),
-            "y": a.get("year"),
+            "y": int(a["year"]) if str(a.get("year") or "").isdigit() else None,
             "u": a.get("doi") or "",
             "c": cited,
         })
