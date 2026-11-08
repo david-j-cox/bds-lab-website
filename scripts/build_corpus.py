@@ -140,6 +140,14 @@ def load_links():
     return {k: v for k, v in json.loads(path.read_text()).items() if not k.startswith("_")}
 
 
+# Article-folder PDFs held off the map until their entries are settled (a copy
+# of one already listed, or a piece still carried in preprints.json).
+EXCLUDE_ARTICLES = {
+    "(2026) Dear Reader- I Cordially Invite You to Uplevel \u201cBehavior Analysis\u201d as Historically Known. Yours Truly, AI.pdf",
+    "(2027) AI has felled yet another. What should we tell our students, Cox.pdf",
+}
+
+
 def build_articles():
     items = []
     if not ARTICLES.exists():
@@ -147,7 +155,7 @@ def build_articles():
         return items
     links = load_links()
     for p in sorted(ARTICLES.iterdir()):
-        if p.suffix.lower() not in (".pdf", ".docx"):
+        if p.suffix.lower() not in (".pdf", ".docx") or p.name in EXCLUDE_ARTICLES:
             continue
         year, title, authors = parse_article_name(p.stem)
         abstract, doi = pdf_extract(p) if p.suffix.lower() == ".pdf" else ("", None)
@@ -200,7 +208,9 @@ def build_preprints():
     """Curated preprints/in-press manuscripts (not in the article folder), from
     data/preprints.json. Most are "preprint"; a manuscript accepted but not yet
     assigned a DOI/volume can be marked "type": "inpress", and one still under
-    peer review can be marked "type": "inreview"."""
+    peer review can be marked "type": "inreview". One published before its PDF
+    reaches the article folder can be marked "type": "article" with its "year"
+    and DOI url, which keeps its map id (and label) until the PDF arrives."""
     path = OUT.parent / "preprints.json"
     if not path.exists():
         return []
@@ -209,7 +219,7 @@ def build_preprints():
         items.append({
             "id": p["id"],
             "type": p.get("type", "preprint"),
-            "year": None,
+            "year": p.get("year"),
             "title": p["title"],
             "authors": p.get("authors", ""),
             "filename": None,

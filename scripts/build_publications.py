@@ -165,7 +165,9 @@ def main():
     in_review = [r for r in in_review if r]
     have = {p.get("map") for p in pubs}
     for pr in json.loads((DATA / "preprints.json").read_text()):
-        if pr["id"] in have:
+        # published but its PDF is not in the article folder yet: the CV lists
+        # it, and the title match below ties that entry to this map id
+        if pr["id"] in have or pr.get("type") == "article":
             continue
         status = pr.get("type", "preprint")
         venue = ""

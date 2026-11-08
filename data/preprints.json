@@ -25,10 +25,11 @@
   },
   {
     "id": "inreview-what-is-presented-what-is-published",
-    "type": "inreview",
+    "type": "article",
+    "year": 2026,
     "authors": "Cox, D. J.",
     "title": "What is presented and what is published: Comparing topic distributions across behavior-analytic conferences and journals",
-    "url": "https://doi.org/10.13140/RG.2.2.27012.28806",
+    "url": "https://doi.org/10.1002/bin.70159",
     "label": "Research Methodologies"
   },
   {
