@@ -64,12 +64,25 @@
       "title": "Artificial intelligence in ABA: Why data transparency matters",
       "venue": "Rethink Futures",
       "link": "https://www.rethinkfutures.com/resources/artificial-intelligence-aba-why-data-transparency-matters/"
+    },
+    {
+      "kind": "article",
+      "status": "inpress",
+      "year": null,
+      "authors": "Glodowski, K. R., Aslam, M., Cox, D. J., Howard, V. J., & Sain, R.",
+      "title": "Survey results of diversity in organizational leadership positions in applied behavior analysis",
+      "venue": "Behavior and Social Issues",
+      "link": null
     }
   ],
   "match": {
+    "Survey results of diversity in organizational leadership": "2026-survey-results-of-diversity-in-organizational-leadershi",
     "The challenges ahead: Concepts, analytics, and ethics of value-based care": "2024-the-challenges-ahead-concepts-analytics-and-ethics-of-v",
     "Practical ethics for effective treatment of Autism Spectrum Disorder: Second": "book-practical-ethics-for-effective-treatment-of-asd-2nd-ed",
     "Practical ethics for effective treatment of Autism Spectrum Disorder": "book-practical-ethics-for-effective-treatment-of-asd-1st-ed",
     "Scaling N from 1 to 1,000,000": "2021-scaling-n-from-1-to-1-000-000-application-of-the-gml-to"
+  },
+  "venue": {
+    "non-stationary two-choice foraging": "Journal of the Experimental Analysis of Behavior"
   }
 }

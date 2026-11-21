@@ -31,6 +31,10 @@
     {
       "id": 7,
       "label": "Substance use"
+    },
+    {
+      "id": 8,
+      "label": "History of Behavior Analysis"
     }
   ],
   "topics": [
@@ -107,6 +111,47 @@
         "Magazine Article"
       ],
       "primary": 0
+    },
+    {
+      "kind": "article",
+      "status": "inpress",
+      "year": null,
+      "authors": "Glodowski, K. R., Aslam, M., Cox, D. J., Howard, V. J., & Sain, R.",
+      "title": "Survey results of diversity in organizational leadership positions in applied behavior analysis",
+      "venue": "Behavior and Social Issues",
+      "link": null,
+      "map": "2026-survey-results-of-diversity-in-organizational-leadershi",
+      "cluster": 8,
+      "topic": "History of Behavior Analysis",
+      "id": "inpress-survey-results-of-diversity-in-organizational-leadership-posit",
+      "topics": [
+        9
+      ],
+      "forms": [
+        "Empirical"
+      ],
+      "primary": 9
+    },
+    {
+      "kind": "article",
+      "status": "inpress",
+      "year": null,
+      "authors": "Cox, D. J.",
+      "title": "Testing behavior dynamic models to predict choice in a non-stationary two-choice foraging environment",
+      "venue": "Journal of the Experimental Analysis of Behavior",
+      "link": "https://doi.org/10.31234/osf.io/jsqwf_v1",
+      "map": "preprint-behavior-dynamic-models-foraging",
+      "cluster": 3,
+      "topic": "Basic Principles and Their Interactions",
+      "id": "inpress-testing-behavior-dynamic-models-to-predict-choice-in-a-non-sta",
+      "topics": [
+        2,
+        3
+      ],
+      "forms": [
+        "Empirical"
+      ],
+      "primary": 3
     },
     {
       "kind": "article",
@@ -286,27 +331,6 @@
       "cluster": 3,
       "topic": "Basic Principles and Their Interactions",
       "id": "preprint-predicting-choice-under-positive-and-negative-earning-budgets",
-      "topics": [
-        2,
-        3
-      ],
-      "forms": [
-        "Empirical"
-      ],
-      "primary": 3
-    },
-    {
-      "kind": "article",
-      "status": "preprint",
-      "year": null,
-      "authors": "Cox, D. J.",
-      "title": "Testing behavior dynamic models to predict choice in a non-stationary two-choice foraging environment",
-      "venue": "",
-      "link": "https://doi.org/10.31234/osf.io/jsqwf_v1",
-      "map": "preprint-behavior-dynamic-models-foraging",
-      "cluster": 3,
-      "topic": "Basic Principles and Their Interactions",
-      "id": "preprint-testing-behavior-dynamic-models-to-predict-choice-in-a-non-st",
       "topics": [
         2,
         3
@@ -613,7 +637,7 @@
       "venue": "Behavioral Interventions, e70159",
       "link": "https://doi.org/10.1002/bin.70159",
       "status": "published",
-      "map": "inreview-what-is-presented-what-is-published",
+      "map": "2026-what-is-presented-and-what-is-published-comparing-topic",
       "cluster": 5,
       "topic": "Research Methodologies",
       "id": "2026-what-is-presented-and-what-is-published-comparing-topic-distribut",

@@ -77,11 +77,6 @@
     "Basic Principles and Their Interactions",
     "Empirical"
   ],
-  "preprint-testing-behavior-dynamic-models-to-predict-choice-in-a-non-st": [
-    "Quantitative, computational & statistical methods",
-    "Basic Principles and Their Interactions",
-    "Empirical"
-  ],
   "preprint-using-machine-learning-for-multiscale-nonlinear-dynamical-ana": [
     "Quantitative, computational & statistical methods",
     "Empirical"
@@ -539,5 +534,14 @@
     "Ethics & ethical decision-making",
     "Quantitative, computational & statistical methods",
     "Industry Guidelines & White Papers"
+  ],
+  "inpress-testing-behavior-dynamic-models-to-predict-choice-in-a-non-sta": [
+    "Quantitative, computational & statistical methods",
+    "Basic Principles and Their Interactions",
+    "Empirical"
+  ],
+  "inpress-survey-results-of-diversity-in-organizational-leadership-posit": [
+    "History of Behavior Analysis",
+    "Empirical"
   ]
 }
