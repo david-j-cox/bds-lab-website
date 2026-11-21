@@ -16,15 +16,6 @@
     "label": "Ethics & ethical decision-making"
   },
   {
-    "id": "inreview-what-is-presented-what-is-published",
-    "type": "article",
-    "year": 2026,
-    "authors": "Cox, D. J.",
-    "title": "What is presented and what is published: Comparing topic distributions across behavior-analytic conferences and journals",
-    "url": "https://doi.org/10.1002/bin.70159",
-    "label": "Research Methodologies"
-  },
-  {
     "id": "preprint-predicting-choice-earning-budgets-models",
     "authors": "Cox, D. J.",
     "title": "Predicting choice under positive and negative earning budgets: Comparisons among behavior-analytic, behavioral ecological, and reinforcement learning models",
@@ -36,7 +27,8 @@
     "authors": "Cox, D. J.",
     "title": "Testing behavior dynamic models to predict choice in a non-stationary two-choice foraging environment",
     "url": "https://doi.org/10.31234/osf.io/jsqwf_v1",
-    "label": "Basic Principles and Their Interactions"
+    "label": "Basic Principles and Their Interactions",
+    "type": "inpress"
   },
   {
     "id": "preprint-ml-pigeon-peck-irts-choices",
