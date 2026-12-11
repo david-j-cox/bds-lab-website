@@ -26,7 +26,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from process_terms import GROUPS, IDS, LABELS, detect  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-FIELD_CORPUS = ROOT.parent / "writers-trellis" / "data" / "corpus.json"
+# FIELD_CORPUS can point elsewhere, e.g. a corpus unpacked from writers-trellis's weekly refresh on its dev branch.
+import os  # noqa: E402
+FIELD_CORPUS = Path(os.environ.get("FIELD_CORPUS") or ROOT.parent / "writers-trellis" / "data" / "corpus.json")
 LAB_CORPUS = ROOT / "data" / "corpus.json"
 OUT = ROOT / "data" / "landscape.json"
 
@@ -67,10 +69,14 @@ def build_field():
     corpus = json.loads(FIELD_CORPUS.read_text())
     scanned = len(corpus["articles"])
     articles, refs = [], defaultdict(list)
+    usable, years = 0, []
     for a in corpus["articles"]:
         title = (a.get("title") or "").strip()
         if not title or str(a.get("is_retracted")) == "True" or str(a.get("non_scholarly")) == "True":
             continue
+        usable += 1
+        if str(a.get("year") or "").isdigit():
+            years.append(int(a["year"]))
         ids = detect(title + " " + (a.get("abstract") or ""))
         if len(ids) < 2:
             continue
@@ -94,7 +100,10 @@ def build_field():
         })
         for x, y in combinations(sorted(ids), 2):
             refs[(x, y)].append(idx)
-    return scanned, articles, refs
+    info = {"articles": usable, "journals": len(corpus.get("journals") or []),
+            "year_min": min(years) if years else None, "year_max": max(years) if years else None,
+            "generated_at": corpus.get("generated_at")}
+    return scanned, articles, refs, info
 
 
 def build_lab():
@@ -116,11 +125,24 @@ def build_lab():
     return cells
 
 
+def page_stats(field):
+    """The numbers the Integrating Principles page quotes, so its prose updates with each rebuild."""
+    import statistics
+    n = {tuple(sorted((c["a"], c["b"]))): c["n"] for c in field}
+    pairs = list(combinations(IDS, 2))
+    counts = [n.get(tuple(sorted(p)), 0) for p in pairs]
+    classic = [n.get(tuple(sorted((a, b))), 0) for a, b in pairs if GROUPS[a] == GROUPS[b] == "field"]
+    cross = [n.get(tuple(sorted((a, b))), 0) for a, b in pairs if GROUPS[a] != GROUPS[b]]
+    return {"processes": len(IDS), "pairings": len(pairs), "never": sum(1 for c in counts if c == 0),
+            "under_five": sum(1 for c in counts if c < 5), "densest": max(counts),
+            "median_classic": statistics.median(classic), "median_cross": statistics.median(cross)}
+
+
 def main():
     if not FIELD_CORPUS.exists():
         sys.exit(f"field corpus not found at {FIELD_CORPUS}")
 
-    scanned, articles, field_refs = build_field()
+    scanned, articles, field_refs, info = build_field()
     lab_cells = build_lab()
 
     # Order each cell's reading list most-cited first.
@@ -143,6 +165,8 @@ def main():
         "meta": {
             "field_articles_scanned": scanned,
             "field_articles_matched": len(articles),
+            **info,
+            **page_stats(field),
         },
     }
     OUT.write_text(json.dumps(out))
