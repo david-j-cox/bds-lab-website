@@ -634,9 +634,10 @@
       "year": 2026,
       "authors": "Cox, D. J.",
       "title": "What is Presented and What is Published: Comparing Topic Distributions Across Behavior-Analytic Conferences and Journals",
-      "venue": "Behavioral Interventions, e70159",
+      "venue": "Behavioral Interventions, 42(1), e70159",
       "link": "https://doi.org/10.1002/bin.70159",
       "status": "published",
+      "free": "https://onlinelibrary.wiley.com/doi/epub/10.1002/bin.70159?domain=author&token=QUWC6U6AFAPEM5NQAWHW",
       "map": "2026-what-is-presented-and-what-is-published-comparing-topic",
       "cluster": 5,
       "topic": "Research Methodologies",
@@ -663,6 +664,26 @@
       "cluster": 4,
       "topic": "Clinical Decision-Making",
       "id": "2025-a-data-driven-algorithmic-approach-to-recommending-hours-of-aba-f",
+      "topics": [
+        4
+      ],
+      "forms": [
+        "Empirical"
+      ],
+      "primary": 4
+    },
+    {
+      "kind": "article",
+      "year": 2025,
+      "authors": "Driscoll, N. M., Gerhardt, P., Weiss, M. J., Tereshko, L., Dixon, M. R., Kazemi, E., & Cox, D. J.",
+      "title": "A qualitative analysis of expert interviews on safety and risk",
+      "venue": "Journal of Intellectual Disabilities, 29(3), 590-606",
+      "link": "https://journals.sagepub.com/doi/10.1177/17446295241277920",
+      "status": "published",
+      "map": "2024-a-qualitative-analysis-of-expert-interviews-on-safety-r",
+      "cluster": 4,
+      "topic": "Clinical Decision-Making",
+      "id": "2025-a-qualitative-analysis-of-expert-interviews-on-safety-and-risk",
       "topics": [
         4
       ],
@@ -1000,26 +1021,6 @@
     },
     {
       "kind": "article",
-      "year": 2024,
-      "authors": "Driscoll, N. M., Gerhardt, P., Weiss, M. J., Tereshko, L., Dixon, M. R., Kazemi, E., & Cox, D. J.",
-      "title": "A qualitative analysis of expert interviews on safety and risk",
-      "venue": "Journal of Intellectual Disabilities, 29(3), 590-606",
-      "link": "https://journals.sagepub.com/doi/10.1177/17446295241277920",
-      "status": "published",
-      "map": "2024-a-qualitative-analysis-of-expert-interviews-on-safety-r",
-      "cluster": 4,
-      "topic": "Clinical Decision-Making",
-      "id": "2024-a-qualitative-analysis-of-expert-interviews-on-safety-and-risk",
-      "topics": [
-        4
-      ],
-      "forms": [
-        "Empirical"
-      ],
-      "primary": 4
-    },
-    {
-      "kind": "article",
       "status": "published",
       "year": 2024,
       "authors": "Cox, D. J.",
@@ -1065,7 +1066,7 @@
       "year": 2024,
       "authors": "Witts, B. N., & Cox, D. J.",
       "title": "Proliferation, productivity, and propagation: Celebrating the next wave of EAHB researchers",
-      "venue": "The Experimental Analysis of Human Behavior Bulletin, 34, 1-3",
+      "venue": "The Experimental Analysis of Human Behavior Bulletin, 35, 1-3",
       "link": "https://doi.org/10.17605/OSF.IO/DKRM6",
       "status": "published",
       "map": null,
@@ -1148,7 +1149,7 @@
       "year": 2024,
       "authors": "Cox, D. J.",
       "title": "The logic and code behind the cover & TOC graphs",
-      "venue": "The Experimental Analysis of Human Behavior Bulletin, 34, 99-109",
+      "venue": "The Experimental Analysis of Human Behavior Bulletin, 35, 99-109",
       "link": "https://doi.org/10.17605/OSF.IO/B6XUH",
       "status": "published",
       "map": "2024-the-logic-and-code-behind-the-cover-toc-graphs",
