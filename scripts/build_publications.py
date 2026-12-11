@@ -189,6 +189,12 @@ def main():
     pubs = [p for p in pubs if not (p["kind"] == "report" and
             any(similarity(p["title"], t) >= 0.9 for t in preprint_titles))]
 
+    # free full-text links (e.g., a publisher's author share link), keyed by title fragment
+    for p in pubs:
+        for frag, url in extra.get("free", {}).items():
+            if frag.lower() in p["title"].lower():
+                p["free"] = url
+
     # match each entry to its topic-map item
     forced = extra.get("match", {})
     unmatched = []

@@ -1,5 +1,5 @@
 {
-  "_note": "Read by scripts/build_publications.py. 'add': entries not in the CV. 'match': title fragment -> corpus id, for entries the automatic title match misses (first matching fragment wins, so list longer fragments first). 'venue': title fragment -> venue line for preprints whose CV entry has a different title.",
+  "_note": "Read by scripts/build_publications.py. 'add': entries not in the CV. 'match': title fragment -> corpus id, for entries the automatic title match misses (first matching fragment wins, so list longer fragments first). 'venue': title fragment -> venue line for preprints whose CV entry has a different title. 'free': title fragment -> free full-text URL shown as 'Free to read' beside the DOI.",
   "add": [
     {
       "kind": "article",
@@ -76,6 +76,7 @@
     }
   ],
   "match": {
+    "qualitative analysis of expert interviews on safety and risk": "2024-a-qualitative-analysis-of-expert-interviews-on-safety-r",
     "Survey results of diversity in organizational leadership": "2026-survey-results-of-diversity-in-organizational-leadershi",
     "The challenges ahead: Concepts, analytics, and ethics of value-based care": "2024-the-challenges-ahead-concepts-analytics-and-ethics-of-v",
     "Practical ethics for effective treatment of Autism Spectrum Disorder: Second": "book-practical-ethics-for-effective-treatment-of-asd-2nd-ed",
@@ -84,5 +85,8 @@
   },
   "venue": {
     "non-stationary two-choice foraging": "Journal of the Experimental Analysis of Behavior"
+  },
+  "free": {
+    "What is Presented and What is Published": "https://onlinelibrary.wiley.com/doi/epub/10.1002/bin.70159?domain=author&token=QUWC6U6AFAPEM5NQAWHW"
   }
 }

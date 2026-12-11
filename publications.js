@@ -71,6 +71,7 @@
       : [{ article: 'Article', chapter: 'Chapter', book: 'Book', report: 'Report' }[p.kind]];
     bits.push(`<span class="e-kind">${forms.map(esc).join(' &middot; ')}</span>`);
     if (p.link) bits.push(`<a href="${esc(p.link)}" target="_blank" rel="noopener">${linkLabel(p.link, p.status)}</a>`);
+    if (p.free) bits.push(`<a href="${esc(p.free)}" target="_blank" rel="noopener">Free to read</a>`);
     if (p.map) bits.push(`<a href="index.html#paper=${encodeURIComponent(p.map)}">On the map</a>`);
     return `<div class="e-meta">${bits.join('')}</div>`;
   }
