@@ -1,0 +1,68 @@
+name: Refresh the combination grid
+
+# The Integrating Principles grid counts how often each pair of behavioral
+# processes is studied together across the field corpus. That corpus lives in
+# the private writers-trellis repo, which re-ingests its 35 journals every
+# Monday (refresh-corpus.yml there) and commits the result to its dev branch as
+# gzip parts under data/corpus/. This job runs the next morning, rebuilds the
+# grid from those parts, and commits the new data straight to main, which
+# GitHub Pages serves. The page's quoted counts are filled from the same data,
+# so the prose stays in step. No change, no commit.
+#
+# Needs one secret: TRELLIS_READ_TOKEN, a fine-grained personal access token
+# with read-only Contents access to david-j-cox/writers-trellis.
+
+on:
+  schedule:
+    - cron: "0 14 * * 2"   # Tuesdays 14:00 UTC, after the Monday refresh lands
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-landscape
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Fetch the field corpus from writers-trellis
+        uses: actions/checkout@v4
+        with:
+          repository: david-j-cox/writers-trellis
+          ref: dev
+          token: ${{ secrets.TRELLIS_READ_TOKEN }}
+          path: trellis
+          sparse-checkout: data/corpus
+          sparse-checkout-cone-mode: false
+
+      - name: Unpack it
+        run: |
+          ls trellis/data/corpus/*.json.gz | sort | xargs cat | gunzip > "$RUNNER_TEMP/corpus.json"
+          python3 -c "import json,sys;print(len(json.load(open(sys.argv[1]))['articles']), 'articles')" "$RUNNER_TEMP/corpus.json"
+          rm -rf trellis
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rebuild the grid
+        run: FIELD_CORPUS="$RUNNER_TEMP/corpus.json" python3 scripts/build_landscape.py
+
+      - name: Commit if it changed
+        run: |
+          if git diff --quiet -- data/landscape.json data/landscape.js; then
+            echo "Grid unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/landscape.json data/landscape.js
+          git commit -m "Refresh the combination grid from the weekly corpus ($(date -u +%Y-%m-%d))"
+          git push origin HEAD:main

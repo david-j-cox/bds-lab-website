@@ -86,3 +86,18 @@
     pbody.innerHTML = h; panel.classList.add('open'); panel.scrollTop = 0;
   }
 })();
+
+/* Page prose: fill each <span data-ls="key"> from LANDSCAPE.meta so the quoted counts follow the
+   weekly rebuild. Spans marked data-word spell small whole numbers out (e.g., "ten"). */
+(function () {
+  const m = (window.LANDSCAPE || {}).meta || {};
+  const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
+    'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
+  document.querySelectorAll('[data-ls]').forEach(el => {
+    const v = m[el.dataset.ls];
+    if (v === undefined || v === null) return;
+    const whole = Number.isInteger(v);
+    el.textContent = el.hasAttribute('data-word') && whole && v <= 20 ? WORDS[v]
+      : el.dataset.ls.startsWith('year') ? String(v) : Number(v).toLocaleString('en-US');
+  });
+})();
